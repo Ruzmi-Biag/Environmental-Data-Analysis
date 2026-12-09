@@ -77,3 +77,46 @@ print("\nFINAL CHALLENGE")
 print("Minimum PM2.5:", np.min(pm25_values))
 
 print("Pollution Level Above 50:", np.sum(pm25_values > 50))
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# Load environmental dataset
+df = pd.read_csv("environmental_data.csv")
+
+# Create PM2.5 line graph
+plt.figure(figsize=(10, 5))
+
+plt.plot(df["date"], df["pm25"], marker="o")
+
+plt.title("PM2.5 Air Pollution Analysis")
+plt.xlabel("Date")
+plt.ylabel("PM2.5 Level")
+
+plt.xticks(rotation=45)
+plt.grid(True)
+
+plt.tight_layout()
+
+# Save graph
+plt.savefig("pm25_graph.png")
+
+plt.show()
+
+# PM10 Visualization
+plt.figure(figsize=(10, 5))
+
+plt.plot(df["date"], df["pm10"], marker="o")
+
+plt.title("PM10 Air Pollution Analysis")
+plt.xlabel("Date")
+plt.ylabel("PM10 Level")
+
+plt.xticks(rotation=45)
+plt.grid(True)
+plt.tight_layout()
+
+plt.savefig("pm10_graph.png")
+plt.show()
+
+print("PM10 graph saved successfully!")
