@@ -1,0 +1,16 @@
+ENVIRONMENTAL DATA ANALYSIS REPORT
+=================================
+
+Total Days Analyzed: 10
+Average Temperature: 26.80
+Average Humidity: 58.80
+Average PM2.5: 42.80
+Average PM10: 65.40
+Highest PM2.5: 68
+Highest PM10: 98
+
+POLLUTION CATEGORY SUMMARY
+pollution_level
+Moderate    5
+High        3
+Low         2
