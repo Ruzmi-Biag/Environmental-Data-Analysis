@@ -120,3 +120,98 @@ plt.savefig("pm10_graph.png")
 plt.show()
 
 print("PM10 graph saved successfully!")
+
+# CORRELATION ANALYSIS
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("environmental_data.csv")
+
+print("\nENVIRONMENTAL DATA")
+print(df.head())
+
+print("\nCORRELATION MATRIX")
+correlation = df[['temperature', 'humidity', 'pm25', 'pm10']].corr()
+
+print(correlation)
+
+# CORRELATION HEATMAP
+
+correlation = df[['temperature', 'humidity', 'pm25', 'pm10']].corr()
+
+plt.figure(figsize=(8, 6))
+
+sns.heatmap(
+    correlation,
+    annot=True,
+    cmap='coolwarm',
+    fmt='.2f'
+)
+
+plt.title("Environmental Data Correlation Heatmap")
+plt.savefig("correlation_heatmap.png")
+
+plt.show()
+
+print("Correlation heatmap saved successfully!")
+
+# CORRELATION INTERPRETATION
+
+print("\nCORRELATION INTERPRETATION")
+
+print("Temperature and Humidity:",
+      round(correlation.loc['temperature', 'humidity'], 2))
+
+print("Temperature and PM2.5:",
+      round(correlation.loc['temperature', 'pm25'], 2))
+
+print("Temperature and PM10:",
+      round(correlation.loc['temperature', 'pm10'], 2))
+
+print("Humidity and PM2.5:",
+      round(correlation.loc['humidity', 'pm25'], 2))
+
+print("PM2.5 and PM10:",
+      round(correlation.loc['pm25', 'pm10'], 2))
+
+print("\nAnalysis completed successfully!")
+
+
+# DAY 4 - TIME SERIES ANALYSIS
+
+# Convert date column into datetime format
+df['date'] = pd.to_datetime(df['date'])
+
+# Create time series graph
+plt.figure(figsize=(10, 6))
+
+plt.plot(
+    df['date'],
+    df['pm25'],
+    marker='o',
+    label='PM2.5'
+)
+
+plt.plot(
+    df['date'],
+    df['pm10'],
+    marker='s',
+    label='PM10'
+)
+
+plt.title("Daily Air Pollution Trends")
+plt.xlabel("Date")
+plt.ylabel("Pollution Level")
+plt.legend()
+plt.grid(True)
+
+plt.xticks(rotation=45)
+plt.tight_layout()
+
+plt.savefig("pollution_trend.png")
+
+plt.show()
+
+print("Pollution trend graph saved successfully!")
