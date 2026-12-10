@@ -215,3 +215,56 @@ plt.savefig("pollution_trend.png")
 plt.show()
 
 print("Pollution trend graph saved successfully!")
+
+
+# DAY 5 - STATISTICAL ANALYSIS
+
+import numpy as np
+
+print("\nSTATISTICAL ANALYSIS")
+
+print("PM2.5 Median:", df['pm25'].median())
+
+print("PM2.5 Mode:", df['pm25'].mode().tolist())
+
+print("PM2.5 Variance:", df['pm25'].var())
+
+print("PM2.5 25th Percentile:",
+      np.percentile(df['pm25'], 25))
+
+print("PM2.5 75th Percentile:",
+      np.percentile(df['pm25'], 75))
+
+print("\nSTATISTICAL SUMMARY")
+print(df[['temperature', 'humidity', 'pm25', 'pm10']].describe())
+
+
+# OUTLIER DETECTION USING IQR
+
+print("\nOUTLIER DETECTION")
+
+Q1 = df['pm25'].quantile(0.25)
+Q3 = df['pm25'].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower_limit = Q1 - 1.5 * IQR
+upper_limit = Q3 + 1.5 * IQR
+
+outliers = df[
+    (df['pm25'] < lower_limit) |
+    (df['pm25'] > upper_limit)
+]
+
+print("Q1:", Q1)
+print("Q3:", Q3)
+print("IQR:", IQR)
+
+print("Lower Limit:", lower_limit)
+print("Upper Limit:", upper_limit)
+
+print("Detected Outliers:")
+print(outliers[['date', 'pm25']])
+
+print("\nOutlier Analysis Completed!")
+
