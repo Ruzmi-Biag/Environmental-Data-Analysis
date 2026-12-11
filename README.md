@@ -117,3 +117,13 @@ This is an educational project using a small sample dataset. Predictions are not
 Bibi Aiyesha Ruzmi Belgaum
 
 GitHub: https://github.com/Ruzmi-Biag
+
+## 🚀 Live Demo
+
+Try the application here:
+
+https://ruzmi-biag-environmental-data-analysis-app-hd8qpg.streamlit.app/
+
+## 💻 GitHub Repository
+
+https://github.com/Ruzmi-Biag/Environmental-Data-Analysis
